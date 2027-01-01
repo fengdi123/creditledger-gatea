@@ -1,17 +1,15 @@
-/* CreditLedger landing page — pre-launch waitlist demo.
+/* CreditLedger landing page — pre-launch waitlist.
  *
- * IMPORTANT: this is a pure front-end demo. Entries are saved with localStorage
- * in the visitor's own browser and are NOT sent anywhere. The page says so in
- * the demo note, the FAQ and the status message. Do not count these entries as
- * real waitlist signups, and do not claim an email was sent.
- *
- * To collect real emails later, replace the form with a hosted form provider
- * (Tally / Formspree / Mailchimp) and update the page copy. See README.md.
+ * Waitlist submissions are sent to FormSubmit (https://formsubmit.co), a free
+ * form-to-email service, which delivers them to our inbox. No backend needed.
+ * Entries are also cached in localStorage to avoid duplicate submissions from
+ * the same browser.
  */
 (function () {
   'use strict';
 
   var STORAGE_KEY = 'creditledger.waitlist.v1';
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/1299450135@qq.com';
   var form = document.getElementById('waitlist-form');
   var statusEl = document.getElementById('waitlist-status');
 
@@ -74,42 +72,57 @@
     var email = normalizeEmail(data.get('email'));
 
     if (!looksLikeEmail(email)) {
-      setStatus('Please enter a valid email address. Nothing was saved or sent.', 'error');
+      setStatus('Please enter a valid email address.', 'error');
       return;
     }
 
     var entries = readEntries();
     if (entries === null) {
-      setStatus('Your browser blocked local storage, so nothing was saved. Nothing was sent.', 'error');
+      entries = [];
+    }
+
+    if (entries.some(function (entry) { return entry && entry.email === email; })) {
+      setStatus('You\u2019re already on the waitlist from this browser.', 'success');
       return;
     }
 
-    var alreadySaved = entries.some(function (entry) {
-      return entry && entry.email === email;
-    });
-
-    if (alreadySaved) {
-      setStatus('You\u2019re already recorded on this device. Nothing new was saved, and nothing was sent.', 'success');
-      return;
-    }
-
-    entries.push({
+    var payload = {
       email: email,
       role: String(data.get('role') || ''),
       country: String(data.get('country') || ''),
-      clientWork: String(data.get('client_work') || ''),
+      client_work: String(data.get('client_work') || ''),
       pay: String(data.get('pay') || ''),
-      interview: data.get('call') === 'on',
-      savedAt: new Date().toISOString(),
-      source: 'landing-local-demo'
-    });
+      call: data.get('call') === 'on' ? 'yes' : 'no',
+      _subject: 'CreditLedger waitlist: ' + email,
+      _template: 'table',
+      _captcha: 'false'
+    };
 
-    if (!saveEntries(entries)) {
-      setStatus('Couldn\u2019t save your entry: local storage is full or blocked. Nothing was sent.', 'error');
-      return;
-    }
+    setStatus('Sending\u2026', '');
 
-    form.reset();
-    setStatus('Recorded on this device. Your entry is saved in this browser only \u2014 nothing was sent, and no email has been sent to you.', 'success');
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) {
+        if (!res.ok) {
+          throw new Error('HTTP ' + res.status);
+        }
+        return res.json().catch(function () { return {}; });
+      })
+      .then(function () {
+        entries.push({
+          email: email,
+          savedAt: new Date().toISOString(),
+          source: 'landing-waitlist'
+        });
+        saveEntries(entries);
+        form.reset();
+        setStatus('You\u2019re on the waitlist! We\u2019ll email you when the beta opens.', 'success');
+      })
+      .catch(function () {
+        setStatus('Couldn\u2019t submit right now. Please try again in a minute.', 'error');
+      });
   });
 })();
