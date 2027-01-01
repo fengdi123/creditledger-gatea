@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free TASL Attribution Generator — CreditLedger</title>
+<meta name="description" content="Create clean TASL credits for images, video, music, and fonts. Free, private, and instant — copy your credits or export them as .txt or .json.">
+<meta property="og:title" content="Free TASL Attribution Generator — CreditLedger">
+<meta property="og:description" content="Turn a messy list of assets into ready-to-paste TASL credits. No sign-up. Nothing leaves your browser.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='9'%20fill='%234f46e5'/%3E%3Cpath%20d='M9%2011.5h14M9%2016h9M9%2020.5h5.5'%20fill='none'%20stroke='%23fff'%20stroke-width='2.2'%20stroke-linecap='round'/%3E%3Cpath%20d='m20%2020.6%202.1%202.1%204-4.3'%20fill='none'%20stroke='%23fff'%20stroke-width='2.2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   CreditLedger · Free TASL Attribution Generator
+   Single-file, dependency-free. All styles and scripts are inline.
+   ========================================================================== */
+
+:root{
+  --bg:#f6f7fb;
+  --surface:#ffffff;
+  --ink:#0f172a;
+  --ink-2:#1e293b;
+  --body:#475569;
+  --muted:#64748b;
+  --faint:#94a3b8;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --primary:#4f46e5;
+  --primary-700:#4338ca;
+  --primary-50:#eef2ff;
+  --success:#059669;
+  --success-bg:#ecfdf5;
+  --danger:#dc2626;
+  --font:"Inter","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"Cascadia Code","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --radius-lg:22px;
+  --radius-md:16px;
+  --radius-sm:10px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05);
+  --shadow-md:0 18px 40px -24px rgba(15,23,42,.28);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-width:300px;
+  font-family:var(--font);
+  color:var(--ink);
+  line-height:1.5;
+  background:
+    radial-gradient(900px 480px at 8% -6%, rgba(99,102,241,.12), transparent 65%),
+    radial-gradient(900px 460px at 96% 2%, rgba(14,165,233,.09), transparent 65%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+svg{display:block}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+[hidden]{display:none !important}
+::selection{background:#c7d2fe;color:#1e1b4b}
+:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+
+.container{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{margin:0 0 8px;font-size:11.5px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--primary)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(250,250,255,.82);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(226,232,240,.75);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
+.brand-mark{width:32px;height:32px;flex:none;color:var(--primary)}
+.brand-name{font-size:17px}
+.brand-divider{width:1px;height:18px;background:#cbd5e1;margin:0 2px}
+.brand-product{font-size:14px;font-weight:550;color:var(--muted);letter-spacing:0}
+.site-nav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:550;color:#475569}
+.site-nav a{transition:color .15s ease}
+.site-nav a:hover{color:var(--primary)}
+.nav-free{display:inline-flex;align-items:center;font-size:11.5px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;padding:4px 10px;border-radius:999px;white-space:nowrap}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:74px 0 42px;text-align:center}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(99,102,241,.2) 1px, transparent 1px);
+  background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 50% 42%, #000 15%, transparent 72%);
+  mask-image:radial-gradient(ellipse 55% 65% at 50% 42%, #000 15%, transparent 72%);
+  opacity:.55;
+}
+.hero-inner{position:relative;z-index:1}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 14px 7px 9px;
+  background:rgba(255,255,255,.86);
+  border:1px solid rgba(199,210,254,.9);
+  border-radius:999px;
+  box-shadow:var(--shadow-sm);
+  color:#3730a3;font-size:12.5px;font-weight:650;letter-spacing:.01em;
+}
+.badge-icon{
+  width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;
+}
+.badge-icon svg{width:12px;height:12px}
+.hero h1{
+  margin:22px 0 0;
+  font-size:clamp(2.6rem,6.4vw,4.15rem);
+  line-height:1.03;
+  letter-spacing:-.045em;
+  font-weight:800;
+  color:var(--ink);
+  text-wrap:balance;
+}
+.grad{
+  background:linear-gradient(100deg,#4f46e5 4%,#7c3aed 48%,#0284c7 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  padding-bottom:.06em;
+}
+.hero-lede{
+  max-width:640px;margin:22px auto 0;
+  color:#5b6474;font-size:clamp(1rem,1.5vw,1.14rem);line-height:1.72;
+  text-wrap:pretty;
+}
+.tasl-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.tasl-pill{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:6px 14px 6px 6px;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  box-shadow:var(--shadow-sm);
+  color:#334155;font-size:13.5px;font-weight:600;
+}
+.tasl-letter{
+  width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;font-size:12px;font-weight:800;letter-spacing:0;
+}
+.tasl-pill:nth-child(1) .tasl-letter{background:linear-gradient(135deg,#4f46e5,#6366f1)}
+.tasl-pill:nth-child(2) .tasl-letter{background:linear-gradient(135deg,#7c3aed,#a855f7)}
+.tasl-pill:nth-child(3) .tasl-letter{background:linear-gradient(135deg,#0284c7,#38bdf8)}
+.tasl-pill:nth-child(4) .tasl-letter{background:linear-gradient(135deg,#059669,#34d399)}
+
+/* ---------- Workspace ---------- */
+.workspace{padding:26px 0 18px;scroll-margin-top:90px}
+.workspace-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.5fr) minmax(340px,.9fr);
+  gap:28px;
+  align-items:start;
+}
+.editor-col{min-width:0}
+.preview-col{min-width:0;position:sticky;top:92px}
+
+.editor-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:18px}
+.editor-head h2,.preview-head h2{
+  display:flex;align-items:center;flex-wrap:wrap;gap:10px;
+  margin:0;font-size:clamp(1.35rem,2vw,1.6rem);font-weight:750;letter-spacing:-.025em;line-height:1.2;
+}
+.section-sub{max-width:520px;margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.62}
+.count-pill{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:28px;height:24px;padding:0 8px;
+  border-radius:999px;background:var(--primary-50);color:var(--primary-700);
+  font-size:12.5px;font-weight:750;letter-spacing:0;font-variant-numeric:tabular-nums;
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:44px;padding:0 16px;
+  border:1px solid transparent;border-radius:11px;
+  font-size:14px;font-weight:650;letter-spacing:-.005em;white-space:nowrap;
+  user-select:none;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease, color .15s ease;
+}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-primary{
+  color:#fff;
+  background:linear-gradient(135deg,#4f46e5,#6d28d9);
+  box-shadow:0 8px 18px -8px rgba(79,70,229,.65),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.btn-primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 12px 24px -10px rgba(79,70,229,.78),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn-primary:active:not(:disabled){transform:translateY(0)}
+.btn-outline{background:#fff;border-color:var(--line-strong);color:var(--ink-2);box-shadow:var(--shadow-sm)}
+.btn-outline:hover:not(:disabled){border-color:#94a3b8;color:var(--ink);transform:translateY(-1px)}
+.btn-light{height:38px;padding:0 14px;border-radius:10px;background:#fff;color:#1e1b4b;font-size:12.5px;font-weight:700}
+.btn-light:hover{background:#e0e7ff;transform:translateY(-1px)}
+.btn-wide{width:100%;height:48px;font-size:14.5px}
+.btn:disabled{opacity:.45;box-shadow:none;transform:none}
+.icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;flex:none;padding:0;
+  border:1px solid transparent;border-radius:10px;background:transparent;color:#94a3b8;
+  transition:background .15s ease, color .15s ease, border-color .15s ease;
+}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn:hover{background:#fef2f2;color:#dc2626;border-color:#fecaca}
+.text-btn{padding:6px 8px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:13px;font-weight:600;transition:background .15s ease,color .15s ease}
+.text-btn:hover:not(:disabled){background:#eef2f7;color:var(--ink)}
+.text-btn.danger{color:#dc2626}
+.text-btn.danger:hover:not(:disabled){background:#fef2f2;color:#b91c1c}
+.text-btn:disabled{opacity:.4}
+
+/* ---------- Asset cards ---------- */
+.asset-list{display:flex;flex-direction:column;gap:16px}
+.asset-card{
+  padding:20px 22px 18px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -20px rgba(15,23,42,.2);
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.asset-card:focus-within{border-color:rgba(99,102,241,.55);box-shadow:0 0 0 4px rgba(99,102,241,.08),0 10px 28px -20px rgba(15,23,42,.25)}
+.asset-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.asset-ident{display:flex;align-items:center;gap:10px;min-width:0}
+.asset-number{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:36px;height:28px;padding:0 9px;
+  border-radius:9px;border:1px solid #e0e7ff;
+  background:linear-gradient(135deg,#eef2ff,#f5f3ff);
+  color:#4338ca;font-size:12px;font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums;
+}
+.asset-kind{
+  display:inline-flex;align-items:center;
+  padding:3px 9px;border:1px solid #eef2f6;border-radius:999px;
+  background:#f8fafc;color:var(--muted);font-size:12px;font-weight:600;
+}
+.asset-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.span-2{grid-column:1/-1}
+.field{min-width:0}
+.field label{display:flex;align-items:center;gap:7px;margin:0 0 6px;color:#334155;font-size:12.5px;font-weight:650;letter-spacing:.005em}
+.optional-tag{
+  display:inline-flex;align-items:center;
+  padding:2px 7px;border-radius:99px;background:#f1f5f9;color:#64748b;
+  font-size:10px;font-weight:650;letter-spacing:.05em;line-height:1.35;text-transform:uppercase;
+}
+.input,.select{
+  width:100%;height:42px;padding:0 12px;
+  border:1px solid #cbd5e1;border-radius:10px;
+  background:#fff;color:var(--ink);font-size:14px;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.input::placeholder{color:#94a3b8}
+.input:hover,.select:hover{border-color:#94a3b8}
+.input:focus,.select:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.12)}
+.select{
+  -webkit-appearance:none;appearance:none;
+  padding-right:34px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;
+  text-overflow:ellipsis;cursor:pointer;
+}
+.select option{color:#0f172a}
+.license-hint{
+  display:flex;align-items:flex-start;gap:7px;
+  margin:13px 0 0;padding:9px 11px;
+  border:1px solid #eef2f6;border-radius:10px;background:#f8fafc;
+  color:var(--muted);font-size:12.5px;line-height:1.5;
+}
+.license-hint::before{
+  content:"i";flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#e2e8f0;color:#475569;font-family:Georgia,"Times New Roman",serif;font-size:10px;font-weight:800;
+}
+.add-dashed{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;height:52px;margin-top:16px;
+  border:1.5px dashed #c7d2fe;border-radius:16px;background:rgba(255,255,255,.55);
+  color:#4f46e5;font-size:14px;font-weight:650;
+  transition:background .15s ease,border-color .15s ease;
+}
+.add-dashed svg{width:17px;height:17px}
+.add-dashed:hover{background:#eef2ff;border-color:#a5b4fc}
+.editor-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:0 4px}
+.save-state{display:inline-flex;align-items:center;gap:7px;color:#64748b;font-size:12.5px;line-height:1.4}
+.save-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.14)}
+.save-state[data-error="true"] .save-dot{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.15)}
+.save-state[data-error="true"]{color:#b45309}
+
+/* ---------- Preview ---------- */
+.preview-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.preview-head .eyebrow{margin-bottom:6px}
+.style-select select{
+  height:38px;max-width:170px;padding:0 30px 0 12px;
+  border:1px solid var(--line-strong);border-radius:10px;
+  -webkit-appearance:none;appearance:none;
+  background-color:#fff;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;
+  box-shadow:var(--shadow-sm);
+  color:#334155;font-size:12.5px;font-weight:600;cursor:pointer;
+}
+.style-select select:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.12)}
+
+.preview-card{
+  position:relative;overflow:hidden;
+  background:radial-gradient(120% 110% at 0% 0%,#1b2453 0%,#0b1220 48%,#0a0f1c 100%);
+  border:1px solid rgba(99,102,241,.28);
+  border-radius:var(--radius-lg);
+  color:#e2e8f0;
+  box-shadow:0 26px 52px -24px rgba(15,23,42,.6),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.preview-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;z-index:1;background:linear-gradient(90deg,#6366f1,#8b5cf6 45%,#38bdf8)}
+.preview-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 13px;border-bottom:1px solid rgba(148,163,184,.14)}
+.preview-bar-label{display:inline-flex;align-items:center;gap:8px;color:#a5b4fc;font-size:11px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+.live-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.16)}
+.preview-count{
+  display:inline-flex;align-items:center;white-space:nowrap;
+  padding:3px 9px;border:1px solid rgba(148,163,184,.14);border-radius:999px;
+  background:rgba(148,163,184,.1);color:#94a3b8;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;
+}
+.preview-list{
+  max-height:min(58vh,520px);overflow-y:auto;overscroll-behavior:contain;
+  padding:4px 20px 6px;
+  scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.3) transparent;
+}
+.preview-list::-webkit-scrollbar{width:8px}
+.preview-list::-webkit-scrollbar-track{background:transparent}
+.preview-list::-webkit-scrollbar-thumb{background:rgba(148,163,184,.26);border-radius:99px}
+.preview-item{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;
+  padding:16px 0;border-bottom:1px solid rgba(148,163,184,.12);
+}
+.preview-item:last-child{border-bottom:0}
+.preview-main{min-width:0}
+.preview-text{margin:0;color:#f8fafc;font-size:14.5px;font-weight:450;line-height:1.72;overflow-wrap:anywhere}
+.preview-warning{display:flex;align-items:flex-start;gap:6px;margin:8px 0 0;color:#fbbf24;font-size:11.5px;font-weight:550;letter-spacing:.01em;line-height:1.5}
+.warn-icon{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:15px;height:15px;margin-top:1px;border-radius:50%;
+  background:rgba(251,191,36,.16);color:#fbbf24;font-size:10px;font-weight:800;line-height:1;
+}
+.copy-one{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:32px;height:32px;padding:0;
+  border:1px solid rgba(148,163,184,.18);border-radius:9px;
+  background:rgba(148,163,184,.06);color:#94a3b8;
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+.copy-one svg{width:15px;height:15px}
+.copy-one:hover{background:rgba(99,102,241,.25);border-color:rgba(129,140,248,.45);color:#fff}
+.copy-one:focus-visible{outline:2px solid #a5b4fc;outline-offset:2px}
+.preview-empty{display:flex;flex-direction:column;align-items:center;padding:38px 24px 36px;text-align:center}
+.empty-icon{
+  width:46px;height:46px;margin-bottom:14px;border-radius:14px;
+  display:grid;place-items:center;
+  background:rgba(99,102,241,.16);border:1px solid rgba(129,140,248,.24);color:#a5b4fc;
+}
+.empty-icon svg{width:22px;height:22px}
+.empty-title{color:#e2e8f0;font-size:15px;font-weight:700}
+.empty-text{max-width:270px;margin:6px 0 16px;color:#94a3b8;font-size:12.5px;line-height:1.65}
+
+.preview-actions{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.preview-downloads{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.preview-downloads .btn{height:42px;padding:0 10px;border-radius:11px;font-size:13px}
+.privacy-note{display:flex;align-items:center;justify-content:center;gap:7px;margin:14px 0 0;color:#64748b;font-size:12px;line-height:1.5;text-align:center}
+.privacy-note svg{width:13px;height:13px;flex:none;color:#10b981}
+
+/* ---------- How TASL works ---------- */
+.how{padding:58px 0 0;scroll-margin-top:88px}
+.section-head{max-width:690px;margin:0 auto 28px;text-align:center}
+.section-head h2{margin:0;font-size:clamp(1.75rem,3.2vw,2.4rem);line-height:1.12;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+.section-lede{margin:14px auto 0;color:#5b6474;font-size:15px;line-height:1.75;text-wrap:pretty}
+.section-lede strong{color:var(--ink);font-weight:700}
+.how-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.how-card{
+  position:relative;overflow:hidden;
+  padding:20px 20px 18px;
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow-sm);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.how-card:hover{transform:translateY(-3px);box-shadow:0 16px 32px -22px rgba(15,23,42,.35)}
+.how-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.how-letter{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;letter-spacing:0}
+.how-card:nth-child(1) .how-letter{background:linear-gradient(135deg,#4f46e5,#6366f1);box-shadow:0 6px 14px -6px rgba(79,70,229,.6)}
+.how-card:nth-child(2) .how-letter{background:linear-gradient(135deg,#7c3aed,#a855f7);box-shadow:0 6px 14px -6px rgba(124,58,237,.55)}
+.how-card:nth-child(3) .how-letter{background:linear-gradient(135deg,#0284c7,#38bdf8);box-shadow:0 6px 14px -6px rgba(2,132,199,.55)}
+.how-card:nth-child(4) .how-letter{background:linear-gradient(135deg,#059669,#34d399);box-shadow:0 6px 14px -6px rgba(5,150,105,.5)}
+.how-card h3{margin:0;font-size:16px;font-weight:750;letter-spacing:-.01em}
+.how-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.68}
+.how-example{
+  display:inline-block;max-width:100%;margin-top:12px;padding:4px 8px;
+  border-radius:7px;background:var(--primary-50);color:#4338ca;
+  font-family:var(--mono);font-size:11px;line-height:1.5;overflow-wrap:anywhere;
+}
+.good-to-know{
+  margin-top:20px;padding:22px 24px;
+  background:rgba(255,255,255,.68);border:1px solid var(--line);border-radius:20px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.good-to-know h3{margin:0 0 14px;color:var(--ink);font-size:14.5px;font-weight:750;letter-spacing:-.01em}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tip{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.tip-icon{width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--primary-50);color:var(--primary)}
+.tip-icon svg{width:15px;height:15px}
+.tip strong{display:block;margin-bottom:3px;color:var(--ink);font-size:13.5px;font-weight:700}
+.tip div > span{display:block;color:var(--muted);font-size:12.5px;line-height:1.6}
+
+/* ---------- Privacy ---------- */
+.privacy{padding:36px 0 0;scroll-margin-top:88px}
+.privacy-panel{
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;
+  padding:28px 30px;border-radius:24px;
+  background:linear-gradient(120deg,#0b1220,#172554);
+  color:#e2e8f0;
+  box-shadow:0 26px 50px -32px rgba(15,23,42,.65);
+}
+.privacy-panel::after{
+  content:"";position:absolute;right:-90px;top:-120px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(56,189,248,.28),transparent);
+  pointer-events:none;
+}
+.privacy-icon{
+  width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;
+  background:rgba(52,211,153,.13);border:1px solid rgba(52,211,153,.25);color:#6ee7b7;
+}
+.privacy-icon svg{width:26px;height:26px}
+.privacy-panel .eyebrow{color:#6ee7b7;margin-bottom:6px}
+.privacy-panel h2{margin:0;color:#fff;font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:750;letter-spacing:-.025em;line-height:1.25}
+.privacy-panel p{margin:8px 0 0;max-width:660px;color:#cbd5e1;font-size:13.5px;line-height:1.7}
+.privacy-badges{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px}
+.privacy-badge{
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  padding:7px 11px;border:1px solid rgba(255,255,255,.1);border-radius:999px;
+  background:rgba(255,255,255,.06);color:#e2e8f0;font-size:12px;font-weight:600;
+}
+.privacy-badge svg{width:13px;height:13px;flex:none;color:#6ee7b7}
+
+/* ---------- Footer ---------- */
+.site-footer{margin-top:56px;padding:38px 0 28px;background:#080e1a;color:#94a3b8}
+.footer-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:start}
+.footer-brand .brand{color:#fff;margin-bottom:12px}
+.footer-brand .brand-mark{color:#818cf8}
+.footer-tagline{margin:0;color:#7c8aa0;font-size:13px}
+.footer-blurb{margin:0;color:#a3b0c2;font-size:13.5px;line-height:1.75}
+.footer-blurb strong{color:#e2e8f0;font-weight:650}
+.footer-soon{white-space:nowrap;color:#c7d2fe;font-weight:600}
+.footer-rule{height:1px;margin:26px 0 18px;background:rgba(148,163,184,.14)}
+.footer-legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;color:#7c8aa0;font-size:12px;line-height:1.6}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:28px;z-index:100;
+  display:flex;align-items:center;gap:10px;
+  max-width:calc(100vw - 32px);
+  padding:11px 13px 11px 12px;
+  border:1px solid rgba(255,255,255,.1);border-radius:14px;
+  background:#0f172a;color:#f8fafc;
+  box-shadow:0 24px 50px -16px rgba(15,23,42,.65);
+  font-size:13.5px;font-weight:550;line-height:1.4;
+  opacity:0;pointer-events:none;transform:translate(-50%,14px);
+  transition:opacity .2s ease,transform .2s ease;
+}
+.toast.is-visible{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.toast-icon{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:22px;height:22px;border-radius:50%;
+  background:#10b981;color:#052e1f;font-size:12px;font-weight:900;line-height:1;
+}
+.toast.toast-error .toast-icon{background:#fbbf24;color:#451a03}
+.toast-message{min-width:0}
+.toast-action{
+  flex:none;padding:6px 10px;border:1px solid rgba(255,255,255,.22);border-radius:8px;
+  background:rgba(255,255,255,.1);color:#fff;font-size:12.5px;font-weight:700;
+  transition:background .15s ease;
+}
+.toast-action:hover{background:rgba(255,255,255,.2)}
+.toast-action:focus-visible{outline-color:#a5b4fc}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1040px){
+  .workspace-grid{grid-template-columns:minmax(0,1fr)}
+  .preview-col{position:static}
+  .preview-list{max-height:420px}
+}
+@media (max-width:900px){
+  .how{padding-top:48px}
+  .how-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tips{grid-template-columns:1fr;gap:16px}
+  .privacy-panel{grid-template-columns:auto minmax(0,1fr);gap:16px}
+  .privacy-badges{grid-column:2;flex-direction:row;flex-wrap:wrap}
+  .footer-main{grid-template-columns:1fr;gap:22px}
+}
+@media (max-width:760px){
+  .container{padding:0 18px}
+  .site-nav{gap:16px}
+  .site-nav a{display:none}
+  .hero{padding:52px 0 32px}
+  .hero h1{font-size:clamp(2.55rem,11.5vw,3.5rem)}
+  .hero-lede{font-size:15.5px;margin-top:18px}
+  .tasl-strip{margin-top:22px;gap:8px}
+  .tasl-pill{padding:5px 11px 5px 5px;gap:7px;font-size:12.5px}
+  .tasl-letter{width:24px;height:24px;font-size:11px}
+  .workspace{padding-top:22px}
+  .preview-list{max-height:min(60vh,460px)}
+  .privacy{padding-top:28px}
+  .privacy-panel{grid-template-columns:1fr;padding:24px 22px;gap:14px}
+  .privacy-badges{grid-column:auto;flex-direction:row;flex-wrap:wrap}
+  .privacy-icon{width:44px;height:44px;border-radius:13px}
+  .privacy-icon svg{width:22px;height:22px}
+  .site-footer{margin-top:44px;padding:32px 0 24px}
+  .footer-legal{flex-direction:column;gap:6px}
+  .toast{bottom:18px;font-size:13px}
+}
+@media (max-width:560px){
+  .brand-product,.brand-divider{display:none}
+  .header-inner{height:62px}
+  .editor-head{flex-direction:column;align-items:stretch;gap:14px}
+  .editor-head .add-asset{align-self:flex-start}
+  .asset-fields{grid-template-columns:minmax(0,1fr);gap:13px}
+  .asset-card{padding:16px 15px 14px;border-radius:16px}
+  .asset-head{margin-bottom:14px}
+  .editor-foot{padding:0}
+  .how-grid{grid-template-columns:1fr}
+  .how-card{padding:18px}
+  .good-to-know{padding:18px;border-radius:18px}
+  .preview-head{align-items:flex-start}
+  .preview-head h2{font-size:1.35rem}
+  .preview-card{border-radius:18px}
+  .preview-bar{padding:14px 16px 12px}
+  .preview-list{padding:2px 16px 4px}
+  .preview-text{font-size:14px}
+  .preview-actions{gap:9px}
+  .preview-downloads .btn{font-size:12.5px}
+  .privacy-note{font-size:11.5px;align-items:flex-start;text-align:left}
+  .section-head{text-align:left}
+  .section-head .eyebrow{display:block}
+  .section-lede{margin-left:0;margin-right:0}
+  .footer-main{gap:18px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="currentColor"/>
+        <path d="M9 11.5h14M9 16h9M9 20.5h5.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="m20 20.6 2.1 2.1 4-4.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">CreditLedger</span>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-product">TASL Generator</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#how-it-works">How TASL works</a>
+      <a href="#privacy">Privacy</a>
+      <span class="nav-free">Free tool</span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <p class="hero-badge">
+        <span class="badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z"/></svg></span>
+        Free TASL attribution generator
+      </p>
+      <h1 id="heroTitle">Give credit.<br><span class="grad">Get it right.</span></h1>
+      <p class="hero-lede">Turn a messy list of images, clips, music, and fonts into clean, ready-to-paste credits — in seconds. No sign-up, no uploads. Nothing leaves your browser.</p>
+      <div class="tasl-strip" role="list" aria-label="TASL stands for Title, Author, Source, License">
+        <span class="tasl-pill" role="listitem"><span class="tasl-letter" aria-hidden="true">T</span>Title</span>
+        <span class="tasl-pill" role="listitem"><span class="tasl-letter" aria-hidden="true">A</span>Author</span>
+        <span class="tasl-pill" role="listitem"><span class="tasl-letter" aria-hidden="true">S</span>Source</span>
+        <span class="tasl-pill" role="listitem"><span class="tasl-letter" aria-hidden="true">L</span>License</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="workspace" id="workspace" aria-labelledby="workspaceTitle">
+    <div class="container">
+      <div class="workspace-grid">
+
+        <div class="editor-col">
+          <div class="editor-head">
+            <div>
+              <p class="eyebrow">Build your credits</p>
+              <h2 id="workspaceTitle">Your assets <span class="count-pill" id="assetCount">0</span></h2>
+              <p class="section-sub">Add one card per asset. Tell us what you know — the credit writes itself.</p>
+            </div>
+            <button type="button" class="btn btn-primary add-asset" id="addAssetTop">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Add asset
+            </button>
+          </div>
+
+          <div class="asset-list" id="assetList"></div>
+
+          <button type="button" class="add-dashed" id="addAssetBottom">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Add another asset
+          </button>
+
+          <div class="editor-foot">
+            <p class="save-state" id="saveState"><span class="save-dot" aria-hidden="true"></span><span id="saveStateText">Saved in this browser</span></p>
+            <button type="button" class="text-btn danger" id="clearAll">Clear all</button>
+          </div>
+        </div>
+
+        <aside class="preview-col" aria-labelledby="previewTitle">
+          <div class="preview-head">
+            <div>
+              <p class="eyebrow">Live preview</p>
+              <h2 id="previewTitle">Your credit lines</h2>
+            </div>
+            <label class="style-select">
+              <span class="sr-only">Output style</span>
+              <select id="styleSelect" aria-label="Output style">
+                <option value="credit">Credit line</option>
+                <option value="fields">TASL fields</option>
+                <option value="detailed">Detailed</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="preview-card">
+            <div class="preview-bar">
+              <span class="preview-bar-label"><span class="live-dot" aria-hidden="true"></span>Ready to paste</span>
+              <span class="preview-count" id="previewCount">0 credits</span>
+            </div>
+            <div class="preview-body">
+              <div class="preview-list" id="previewList"></div>
+              <div class="preview-empty" id="previewEmpty" hidden>
+                <div class="empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H5.5A1.5 1.5 0 0 0 4 8.5v11A1.5 1.5 0 0 0 5.5 21h11a1.5 1.5 0 0 0 1.5-1.5V16"/><path d="M17.5 3.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+                </div>
+                <p class="empty-title">No credits yet</p>
+                <p class="empty-text">Add an asset — or start from our sample list — and your first credit line will appear here.</p>
+                <button type="button" class="btn btn-light" id="loadSamples">Load 3 sample assets</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-actions">
+            <button type="button" class="btn btn-primary btn-wide" id="copyAll">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              Copy all credits
+            </button>
+            <div class="preview-downloads">
+              <button type="button" class="btn btn-outline" id="downloadTxt">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></svg>
+                Download .txt
+              </button>
+              <button type="button" class="btn btn-outline" id="downloadJson">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></svg>
+                Download .json
+              </button>
+            </div>
+          </div>
+          <p class="privacy-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            Runs entirely in your browser. Nothing is uploaded.
+          </p>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how-it-works" aria-labelledby="howTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">TASL, explained</p>
+        <h2 id="howTitle">Four details. Credits that hold up.</h2>
+        <p class="section-lede">TASL is the attribution checklist recommended by Creative Commons: <strong>Title</strong>, <strong>Author</strong>, <strong>Source</strong>, <strong>License</strong>. Get all four right and anyone can trace a work back to its maker — and see how it may be used.</p>
+      </div>
+
+      <div class="how-grid">
+        <article class="how-card">
+          <div class="how-top"><span class="how-letter" aria-hidden="true">T</span><h3>Title</h3></div>
+          <p>Name the work the way it was published — “Forest”, not “that tree photo”. If it has no title, a short descriptive name works.</p>
+          <span class="how-example">Forest</span>
+        </article>
+        <article class="how-card">
+          <div class="how-top"><span class="how-letter" aria-hidden="true">A</span><h3>Author</h3></div>
+          <p>Credit the creator by name or handle. If you truly can’t find them, “Unknown author” is more honest than guessing.</p>
+          <span class="how-example">Photo by Jane Doe</span>
+        </article>
+        <article class="how-card">
+          <div class="how-top"><span class="how-letter" aria-hidden="true">S</span><h3>Source</h3></div>
+          <p>Link to where you found it. A Commons file page, the Vimeo URL, or the photographer’s own site all work.</p>
+          <span class="how-example">commons.wikimedia.org</span>
+        </article>
+        <article class="how-card">
+          <div class="how-top"><span class="how-letter" aria-hidden="true">L</span><h3>License</h3></div>
+          <p>State the exact license, such as CC BY 4.0 or CC0 1.0. Link to it when you can, and note any changes you made.</p>
+          <span class="how-example">CC BY 4.0</span>
+        </article>
+      </div>
+
+      <div class="good-to-know">
+        <h3>Good to know</h3>
+        <div class="tips">
+          <div class="tip">
+            <span class="tip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2 2 0 0 0 0-2.8l-1.2-1.2a2 2 0 0 0-2.8 0L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg></span>
+            <div><strong>Say what you changed.</strong><span>Cropped, recolored, or cut a clip? Note it in “Changes”. CC licenses ask you to flag modifications.</span></div>
+          </div>
+          <div class="tip">
+            <span class="tip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.8L21 9.6l-4.6 4.5 1.1 6.4L12 17.5l-5.5 3 1.1-6.4L3 9.6l6.4-.8L12 3Z"/></svg></span>
+            <div><strong>Credit is always classy.</strong><span>CC0 and public-domain works don’t require attribution, but a credit is still welcome.</span></div>
+          </div>
+          <div class="tip">
+            <span class="tip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 2.8 8.1 7 10 4.2-1.9 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4.2"/></svg></span>
+            <div><strong>Check the source.</strong><span>This tool formats the details you enter; it can’t verify a license. Always confirm terms where the asset lives.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacy" aria-labelledby="privacyTitle">
+    <div class="container">
+      <div class="privacy-panel">
+        <div class="privacy-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 2.8 8.1 7 10 4.2-1.9 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4.2"/></svg>
+        </div>
+        <div>
+          <p class="eyebrow">Private by default</p>
+          <h2 id="privacyTitle">Your credits never leave this page.</h2>
+          <p>No account, no uploads, no third-party scripts. Your list is saved only in this browser’s local storage, and every export is generated right here on your device.</p>
+        </div>
+        <div class="privacy-badges" aria-label="Privacy highlights">
+          <span class="privacy-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>No sign-up</span>
+          <span class="privacy-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>No uploads</span>
+          <span class="privacy-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>No tracking scripts</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="currentColor"/>
+            <path d="M9 11.5h14M9 16h9M9 20.5h5.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="m20 20.6 2.1 2.1 4-4.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-name">CreditLedger</span>
+        </a>
+        <p class="footer-tagline">Clean credits for people who ship.</p>
+      </div>
+      <p class="footer-blurb">This free TASL generator is a small taste of <strong>CreditLedger</strong> — a local-first source &amp; license ledger for video projects, with project folders and client-ready exports. <span class="footer-soon">Coming soon.</span></p>
+    </div>
+    <div class="footer-rule"></div>
+    <div class="footer-legal">
+      <p>© <span id="yearNow">2027</span> CreditLedger · Free TASL attribution generator</p>
+      <p>For general information only — not legal advice. Always verify license terms at the original source.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+  <span class="toast-icon" id="toastIcon" aria-hidden="true">✓</span>
+  <span class="toast-message" id="toastMessage"></span>
+  <button type="button" class="toast-action" id="toastAction" hidden>Undo</button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ----------------------------------------------------------------------
+     Constants
+     ---------------------------------------------------------------------- */
+  var STORAGE_KEY = 'creditledger.tasl.v1';
+  var STYLE_VALUES = ['credit', 'fields', 'detailed'];
+  var TEXT_FILE = 'creditledger-credits.txt';
+  var JSON_FILE = 'creditledger-credits.json';
+
+  var TYPES = {
+    photo: { label: 'Photo', noun: 'Photo' },
+    video: { label: 'Video', noun: 'Video' },
+    music: { label: 'Music', noun: 'Music' },
+    illustration: { label: 'Illustration', noun: 'Illustration' },
+    font: { label: 'Font', noun: 'Font' },
+    model: { label: '3D model', noun: '3D model' },
+    other: { label: 'Other', noun: 'Work' }
+  };
+
+  var CC = 'https://creativecommons.org/';
+  var LICENSES = [
+    { id: 'cc0', label: 'CC0 1.0', optionLabel: 'CC0 1.0 (Public Domain Dedication)', kind: 'cc0', group: 'Creative Commons', url: CC + 'publicdomain/zero/1.0/' },
+    { id: 'cc-by-4.0', label: 'CC BY 4.0', kind: 'cc', group: 'Creative Commons', url: CC + 'licenses/by/4.0/' },
+    { id: 'cc-by-sa-4.0', label: 'CC BY-SA 4.0', kind: 'cc', group: 'Creative Commons', url: CC + 'licenses/by-sa/4.0/', sa: true },
+    { id: 'cc-by-nc-4.0', label: 'CC BY-NC 4.0', kind: 'cc', group: 'Creative Commons', url: CC + 'licenses/by-nc/4.0/', nc: true },
+    { id: 'cc-by-nd-4.0', label: 'CC BY-ND 4.0', kind: 'cc', group: 'Creative Commons', url: CC + 'licenses/by-nd/4.0/', nd: true },
+    { id: 'cc-by-nc-sa-4.0', label: 'CC BY-NC-SA 4.0', kind: 'cc', group: 'Creative Commons', url: CC + 'licenses/by-nc-sa/4.0/', nc: true, sa: true },
+    { id: 'cc-by-nc-nd-4.0', label: 'CC BY-NC-ND 4.0', kind: 'cc', group: 'Creative Commons', url: CC + 'licenses/by-nc-nd/4.0/', nc: true, nd: true },
+    { id: 'cc-by-3.0', label: 'CC BY 3.0', kind: 'cc', group: 'Creative Commons', url: CC + 'licenses/by/3.0/' },
+    { id: 'cc-by-sa-3.0', label: 'CC BY-SA 3.0', kind: 'cc', group: 'Creative Commons', url: CC + 'licenses/by-sa/3.0/', sa: true },
+    { id: 'cc-by-nc-3.0', label: 'CC BY-NC 3.0', kind: 'cc', group: 'Creative Commons', url: CC + 'licenses/by-nc/3.0/', nc: true },
+    { id: 'cc-by-nd-3.0', label: 'CC BY-ND 3.0', kind: 'cc', group: 'Creative Commons', url: CC + 'licenses/by-nd/3.0/', nd: true },
+    { id: 'cc-by-nc-sa-3.0', label: 'CC BY-NC-SA 3.0', kind: 'cc', group: 'Creative Commons', url: CC + 'licenses/by-nc-sa/3.0/', nc: true, sa: true },
+    { id: 'cc-by-nc-nd-3.0', label: 'CC BY-NC-ND 3.0', kind: 'cc', group: 'Creative Commons', url: CC + 'licenses/by-nc-nd/3.0/', nc: true, nd: true },
+    { id: 'public-domain', label: 'Public Domain', kind: 'pd', group: 'Public domain' },
+    { id: 'own-work', label: 'Own Work', kind: 'own', group: 'Other' },
+    { id: 'paid-license', label: 'Paid License', kind: 'paid', group: 'Other' },
+    { id: 'custom', label: 'Custom…', kind: 'custom', group: 'Other' }
+  ];
+
+  var LICENSE_BY_ID = Object.create(null);
+  LICENSES.forEach(function (license) { LICENSE_BY_ID[license.id] = license; });
+
+  var MISSING_LABELS = {
+    title: 'Title',
+    author: 'Author',
+    sourceUrl: 'Source URL',
+    license: 'License',
+    customLicense: 'Custom license text'
+  };
+
+  var HOST_NAMES = {
+    'commons.wikimedia.org': 'Wikimedia Commons',
+    'upload.wikimedia.org': 'Wikimedia Commons',
+    'en.wikipedia.org': 'Wikipedia',
+    'unsplash.com': 'Unsplash',
+    'images.unsplash.com': 'Unsplash',
+    'pexels.com': 'Pexels',
+    'images.pexels.com': 'Pexels',
+    'videos.pexels.com': 'Pexels',
+    'pixabay.com': 'Pixabay',
+    'cdn.pixabay.com': 'Pixabay',
+    'flickr.com': 'Flickr',
+    'live.staticflickr.com': 'Flickr',
+    'staticflickr.com': 'Flickr',
+    'vimeo.com': 'Vimeo',
+    'youtube.com': 'YouTube',
+    'youtu.be': 'YouTube',
+    'freesound.org': 'Freesound',
+    'fonts.google.com': 'Google Fonts',
+    'mixkit.co': 'Mixkit',
+    'soundcloud.com': 'SoundCloud',
+    'archive.org': 'Internet Archive'
+  };
+
+  var ICON_TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="m6.8 7 .8 11.8a1.2 1.2 0 0 0 1.2 1.2h6.4a1.2 1.2 0 0 0 1.2-1.2L17.2 7"/><path d="M10 11v4.5M14 11v4.5"/></svg>';
+  var ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+
+  /* ----------------------------------------------------------------------
+     Small helpers
+     ---------------------------------------------------------------------- */
+  function $(selector, root) { return (root || document).querySelector(selector); }
+  function $all(selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); }
+  function hasOwn(object, key) { return Object.prototype.hasOwnProperty.call(object, key); }
+
+  function textValue(value) {
+    return typeof value === 'string' ? value : (value == null ? '' : String(value));
+  }
+
+  function clean(value) {
+    return textValue(value).replace(/\s+/g, ' ').trim();
+  }
+
+  function ensurePeriod(value) {
+    var text = clean(value);
+    return /[.!?]$/.test(text) ? text : text + '.';
+  }
+
+  function normalizeUrl(raw) {
+    var value = clean(raw);
+    if (!value) return '';
+    if (value.indexOf('//') === 0) return 'https:' + value;
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) value = 'https://' + value;
+    return value;
+  }
+
+  function hostLabel(hostname) {
+    var host = String(hostname || '').toLowerCase().replace(/^www\./, '');
+    if (!host) return '';
+    if (hasOwn(HOST_NAMES, host)) return HOST_NAMES[host];
+    if (host === 'youtube.com' || host.slice(-12) === '.youtube.com' || host === 'youtu.be') return 'YouTube';
+    if (host === 'vimeo.com' || host.slice(-10) === '.vimeo.com') return 'Vimeo';
+    if (host === 'soundcloud.com' || host.slice(-15) === '.soundcloud.com') return 'SoundCloud';
+    if (host === 'flickr.com' || host.slice(-11) === '.flickr.com') return 'Flickr';
+    if (host === 'unsplash.com' || host.slice(-13) === '.unsplash.com') return 'Unsplash';
+    if (host === 'pexels.com' || host.slice(-11) === '.pexels.com') return 'Pexels';
+    if (host === 'pixabay.com' || host.slice(-12) === '.pixabay.com') return 'Pixabay';
+    return host;
+  }
+
+  function getSource(asset) {
+    var url = normalizeUrl(asset.sourceUrl);
+    var name = clean(asset.sourceName);
+    if (!name && url) {
+      try { name = hostLabel(new URL(url).hostname); } catch (error) { /* keep name empty */ }
+    }
+    return { name: name, url: url };
+  }
+
+  function getLicenseInfo(asset) {
+    var def = LICENSE_BY_ID[asset.license];
+    if (!def) return { id: '', label: 'License not specified', kind: 'none', url: null };
+    if (def.kind === 'custom') {
+      return { id: 'custom', label: clean(asset.customLicense) || 'Custom license', kind: 'custom', url: null };
+    }
+    return { id: def.id, label: def.label, kind: def.kind, url: def.url || null };
+  }
+
+  function missingKeys(asset) {
+    var missing = [];
+    if (!clean(asset.title)) missing.push('title');
+    if (!clean(asset.author)) missing.push('author');
+    if (!normalizeUrl(asset.sourceUrl)) missing.push('sourceUrl');
+    var def = LICENSE_BY_ID[asset.license];
+    if (!def) missing.push('license');
+    else if (def.kind === 'custom' && !clean(asset.customLicense)) missing.push('customLicense');
+    return missing;
+  }
+
+  /* ----------------------------------------------------------------------
+     Attribution wording
+     ---------------------------------------------------------------------- */
+  function sourceInline(source) {
+    if (source.name && source.url) return 'via ' + source.name + ' (' + source.url + ')';
+    if (source.name) return 'via ' + source.name;
+    if (source.url) return 'via ' + source.url;
+    return '';
+  }
+
+  function sourceFields(source) {
+    if (source.name && source.url) return source.name + ' (' + source.url + ')';
+    if (source.name) return source.name;
+    if (source.url) return source.url;
+    return 'Unknown source';
+  }
+
+  function sourceDetailed(source) {
+    if (source.name && source.url) return 'Source: ' + source.name + ' (' + source.url + ').';
+    if (source.name) return 'Source: ' + source.name + '.';
+    if (source.url) return 'Source: ' + source.url + '.';
+    return '';
+  }
+
+  function buildLine(asset, style) {
+    var title = clean(asset.title) || 'Untitled';
+    var author = clean(asset.author) || 'Unknown author';
+    var type = TYPES[asset.type] || TYPES.photo;
+    var license = getLicenseInfo(asset);
+    var changes = clean(asset.changes);
+    var source = getSource(asset);
+    var licenseText = license.kind === 'none' ? 'License not specified' : license.label;
+
+    if (style === 'fields') {
+      var fieldLine = title + ' — ' + author + ' — ' + sourceFields(source) + ' — ' + licenseText;
+      if (changes) fieldLine += ' — Modified: ' + changes;
+      return fieldLine;
+    }
+
+    if (style === 'detailed') {
+      var licenseSentence;
+      if (license.kind === 'cc') licenseSentence = 'licensed under ' + license.label + ' (' + license.url + ').';
+      else if (license.kind === 'cc0') licenseSentence = 'dedicated to the public domain under ' + license.label + ' (' + license.url + ').';
+      else if (license.kind === 'pd') licenseSentence = 'in the public domain.';
+      else if (license.kind === 'own') licenseSentence = 'the creator’s own work.';
+      else if (license.kind === 'paid') licenseSentence = 'used under a paid license.';
+      else if (license.kind === 'custom') {
+        var custom = clean(asset.customLicense);
+        licenseSentence = custom ? 'used under ' + custom + '.' : 'used under a custom license that still needs to be specified.';
+      } else licenseSentence = 'no license specified.';
+
+      var detailLine = '“' + title + '” by ' + author + ' — ' + licenseSentence;
+      var detailSource = sourceDetailed(source);
+      if (detailSource) detailLine += ' ' + detailSource;
+      if (changes) detailLine += ' Changes: ' + ensurePeriod(changes);
+      return detailLine;
+    }
+
+    var line = title + ' — ' + type.noun + ' by ' + author + ', ' + licenseText;
+    var inlineSource = sourceInline(source);
+    if (inlineSource) line += ', ' + inlineSource;
+    if (changes) line += '. Modified: ' + ensurePeriod(changes);
+    return line;
+  }
+
+  function licenseHint(licenseId) {
+    var license = LICENSE_BY_ID[licenseId];
+    if (!license) return 'Pick the license that came with this asset. Not sure? Check the original source page.';
+    if (license.kind === 'cc') {
+      var parts = ['Attribution required.'];
+      if (license.nc) parts.push('Non-commercial use only.');
+      if (license.nd) parts.push('No derivatives — modified versions can’t be shared.');
+      if (license.sa) parts.push('Adaptations must use the same license.');
+      return parts.join(' ');
+    }
+    if (license.kind === 'cc0') return 'No attribution required — credit is still good practice.';
+    if (license.kind === 'pd') return 'Free of known copyright restrictions. Credit is good practice.';
+    if (license.kind === 'own') return 'Your own work — credit yourself the way you’d like to be credited.';
+    if (license.kind === 'paid') return 'Check your provider’s terms — some paid licenses still ask for credit.';
+    if (license.kind === 'custom') return 'Type the license exactly as it was granted.';
+    return '';
+  }
+
+  /* ----------------------------------------------------------------------
+     State, persistence and samples
+     ---------------------------------------------------------------------- */
+  var idSequence = 0;
+  function newId() {
+    idSequence += 1;
+    return 'a' + Date.now().toString(36) + idSequence.toString(36);
+  }
+
+  function makeAsset(partial) {
+    var source = partial && typeof partial === 'object' ? partial : {};
+    return {
+      id: newId(),
+      type: hasOwn(TYPES, source.type) ? source.type : 'photo',
+      title: textValue(source.title),
+      author: textValue(source.author),
+      sourceUrl: textValue(source.sourceUrl),
+      sourceName: textValue(source.sourceName),
+      license: hasOwn(LICENSE_BY_ID, source.license) ? source.license : '',
+      customLicense: textValue(source.customLicense),
+      changes: textValue(source.changes)
+    };
+  }
+
+  function sampleAssets() {
+    return [
+      makeAsset({
+        type: 'photo',
+        title: 'Forest',
+        author: 'Jane Doe',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Forest.jpg',
+        license: 'cc-by-4.0'
+      }),
+      makeAsset({
+        type: 'video',
+        title: 'Neon City Nights',
+        author: 'Alex Rivera',
+        sourceUrl: 'https://vimeo.com/123456789',
+        license: 'cc-by-sa-4.0',
+        changes: 'Trimmed to 0:12, color graded'
+      }),
+      makeAsset({
+        type: 'music',
+        title: 'Ambient Loop 03',
+        author: 'Mika Tanaka',
+        sourceUrl: 'https://freesound.org/people/mikatanaka/sounds/123456/',
+        license: 'cc0'
+      })
+    ];
+  }
+
+  var storageOK = true;
+  var state = { assets: [], style: 'credit' };
+
+  function readSaved() {
+    var raw;
+    try { raw = window.localStorage.getItem(STORAGE_KEY); }
+    catch (error) { storageOK = false; return null; }
+    if (!raw) return null;
+    try {
+      var data = JSON.parse(raw);
+      if (!data || !Array.isArray(data.assets)) return null;
+      return {
+        assets: data.assets.map(function (item) { return makeAsset(item); }),
+        style: STYLE_VALUES.indexOf(data.style) !== -1 ? data.style : 'credit'
+      };
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function updateSaveState() {
+    var box = $('#saveState');
+    var label = $('#saveStateText');
+    if (!box || !label) return;
+    if (storageOK) {
+      box.removeAttribute('data-error');
+      label.textContent = 'Saved in this browser';
+    } else {
+      box.setAttribute('data-error', 'true');
+      label.textContent = 'Storage unavailable — export to keep a copy';
+    }
+  }
+
+  function saveState() {
+    if (storageOK) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          version: 1,
+          style: state.style,
+          assets: state.assets
+        }));
+      } catch (error) {
+        storageOK = false;
+      }
+    }
+    updateSaveState();
+  }
+
+  /* ----------------------------------------------------------------------
+     DOM references
+     ---------------------------------------------------------------------- */
+  var assetListEl = $('#assetList');
+  var assetCountEl = $('#assetCount');
+  var previewListEl = $('#previewList');
+  var previewEmptyEl = $('#previewEmpty');
+  var previewCountEl = $('#previewCount');
+  var styleSelectEl = $('#styleSelect');
+  var addAssetTopBtn = $('#addAssetTop');
+  var addAssetBottomBtn = $('#addAssetBottom');
+  var clearAllBtn = $('#clearAll');
+  var copyAllBtn = $('#copyAll');
+  var downloadTxtBtn = $('#downloadTxt');
+  var downloadJsonBtn = $('#downloadJson');
+  var loadSamplesBtn = $('#loadSamples');
+  var toastEl = $('#toast');
+  var toastMessageEl = $('#toastMessage');
+  var toastIconEl = $('#toastIcon');
+  var toastActionEl = $('#toastAction');
+
+  /* ----------------------------------------------------------------------
+     Toast
+     ---------------------------------------------------------------------- */
+  var toastTimer = null;
+
+  function hideToast() {
+    if (toastActionEl && toastActionEl === document.activeElement) {
+      addAssetTopBtn.focus({ preventScroll: true });
+    }
+    toastEl.classList.remove('is-visible', 'toast-error');
+  }
+
+  function showToast(message, options) {
+    var opts = options || {};
+    window.clearTimeout(toastTimer);
+    toastEl.classList.toggle('toast-error', opts.type === 'error');
+    toastIconEl.textContent = opts.type === 'error' ? '!' : '✓';
+    toastMessageEl.textContent = message;
+    toastActionEl.onclick = null;
+    if (opts.actionLabel) {
+      toastActionEl.hidden = false;
+      toastActionEl.textContent = opts.actionLabel;
+      toastActionEl.onclick = function () {
+        hideToast();
+        if (typeof opts.onAction === 'function') opts.onAction();
+      };
+    } else {
+      toastActionEl.hidden = true;
+      toastActionEl.textContent = '';
+    }
+    toastEl.classList.add('is-visible');
+    toastTimer = window.setTimeout(hideToast, opts.duration || 2600);
+  }
+
+  /* ----------------------------------------------------------------------
+     Editor rendering
+     ---------------------------------------------------------------------- */
+  function addTypeOptions(select) {
+    Object.keys(TYPES).forEach(function (value) {
+      var option = document.createElement('option');
+      option.value = value;
+      option.textContent = TYPES[value].label;
+      select.appendChild(option);
+    });
+  }
+
+  function addLicenseOptions(select) {
+    var placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = 'Select a license…';
+    select.appendChild(placeholder);
+
+    var groups = Object.create(null);
+    LICENSES.forEach(function (license) {
+      var group = groups[license.group];
+      if (!group) {
+        group = document.createElement('optgroup');
+        group.label = license.group;
+        groups[license.group] = group;
+        select.appendChild(group);
+      }
+      var option = document.createElement('option');
+      option.value = license.id;
+      option.textContent = license.optionLabel || license.label;
+      group.appendChild(option);
+    });
+  }
+
+  function cardMarkup(id, index) {
+    var number = String(index + 1).padStart(2, '0');
+    return '' +
+      '<article class="asset-card" data-id="' + id + '">' +
+        '<div class="asset-head">' +
+          '<div class="asset-ident">' +
+            '<span class="asset-number" aria-hidden="true">' + number + '</span>' +
+            '<span class="asset-kind">Photo</span>' +
+          '</div>' +
+          '<button type="button" class="icon-btn remove-asset" aria-label="Remove asset ' + (index + 1) + '" title="Remove asset">' + ICON_TRASH + '</button>' +
+        '</div>' +
+        '<div class="asset-fields">' +
+          '<div class="field span-2">' +
+            '<label for="title-' + id + '">Title</label>' +
+            '<input class="input" id="title-' + id + '" data-field="title" type="text" placeholder="e.g., Forest mist" maxlength="160" autocomplete="off" spellcheck="false">' +
+          '</div>' +
+          '<div class="field">' +
+            '<label for="author-' + id + '">Author</label>' +
+            '<input class="input" id="author-' + id + '" data-field="author" type="text" placeholder="e.g., Jane Doe" maxlength="140" autocomplete="off" spellcheck="false">' +
+          '</div>' +
+          '<div class="field">' +
+            '<label for="type-' + id + '">Asset type</label>' +
+            '<select class="select" id="type-' + id + '" data-field="type"></select>' +
+          '</div>' +
+          '<div class="field span-2">' +
+            '<label for="sourceUrl-' + id + '">Source URL</label>' +
+            '<input class="input" id="sourceUrl-' + id + '" data-field="sourceUrl" type="url" inputmode="url" placeholder="https://commons.wikimedia.org/wiki/File:Forest.jpg" maxlength="600" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+          '</div>' +
+          '<div class="field">' +
+            '<label for="sourceName-' + id + '">Source name <span class="optional-tag">Optional</span></label>' +
+            '<input class="input" id="sourceName-' + id + '" data-field="sourceName" type="text" placeholder="Auto-detected from URL" maxlength="120" autocomplete="off">' +
+          '</div>' +
+          '<div class="field">' +
+            '<label for="license-' + id + '">License</label>' +
+            '<select class="select" id="license-' + id + '" data-field="license"></select>' +
+          '</div>' +
+          '<div class="field span-2 custom-license-field" hidden>' +
+            '<label for="custom-' + id + '">Custom license</label>' +
+            '<input class="input" id="custom-' + id + '" data-field="customLicense" type="text" placeholder="e.g., SIL Open Font License 1.1" maxlength="180" autocomplete="off">' +
+          '</div>' +
+          '<div class="field span-2">' +
+            '<label for="changes-' + id + '">Changes <span class="optional-tag">Optional</span></label>' +
+            '<input class="input" id="changes-' + id + '" data-field="changes" type="text" placeholder="e.g., cropped to 16:9, color graded" maxlength="220" autocomplete="off">' +
+          '</div>' +
+        '</div>' +
+        '<p class="license-hint" data-role="license-hint"></p>' +
+      '</article>';
+  }
+
+  function syncLicenseUI(card, asset) {
+    var def = LICENSE_BY_ID[asset.license];
+    var customField = $('.custom-license-field', card);
+    if (customField) customField.hidden = !(def && def.kind === 'custom');
+    var hint = $('[data-role="license-hint"]', card);
+    if (hint) hint.textContent = licenseHint(asset.license);
+  }
+
+  function createAssetCard(asset, index) {
+    var holder = document.createElement('div');
+    holder.innerHTML = cardMarkup(asset.id, index);
+    var card = holder.firstElementChild;
+
+    var typeSelect = $('[data-field="type"]', card);
+    addTypeOptions(typeSelect);
+    var licenseSelect = $('[data-field="license"]', card);
+    addLicenseOptions(licenseSelect);
+
+    $all('[data-field]', card).forEach(function (control) {
+      var value = asset[control.dataset.field];
+      control.value = value == null ? '' : value;
+    });
+
+    var kind = $('.asset-kind', card);
+    if (kind) kind.textContent = (TYPES[asset.type] || TYPES.photo).label;
+    syncLicenseUI(card, asset);
+    return card;
+  }
+
+  function renderEditor(options) {
+    var opts = options || {};
+    assetListEl.replaceChildren();
+    state.assets.forEach(function (asset, index) {
+      assetListEl.appendChild(createAssetCard(asset, index));
+    });
+    if (opts.focusId) {
+      var card = $('.asset-card[data-id="' + opts.focusId + '"]', assetListEl);
+      if (card) {
+        var input = $('[data-field="title"]', card);
+        if (input) {
+          input.focus({ preventScroll: true });
+          if (typeof card.scrollIntoView === 'function') card.scrollIntoView({ block: 'nearest' });
+        }
+      }
+    }
+  }
+
+  /* ----------------------------------------------------------------------
+     Preview rendering
+     ---------------------------------------------------------------------- */
+  function createPreviewItem(asset) {
+    var item = document.createElement('div');
+    item.className = 'preview-item';
+
+    var main = document.createElement('div');
+    main.className = 'preview-main';
+
+    var text = document.createElement('p');
+    text.className = 'preview-text';
+    text.textContent = buildLine(asset, state.style);
+    main.appendChild(text);
+
+    var missing = missingKeys(asset);
+    if (missing.length) {
+      var warning = document.createElement('p');
+      warning.className = 'preview-warning';
+      var icon = document.createElement('span');
+      icon.className = 'warn-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = '!';
+      warning.appendChild(icon);
+      warning.appendChild(document.createTextNode('Missing: ' + missing.map(function (key) { return MISSING_LABELS[key]; }).join(', ')));
+      main.appendChild(warning);
+    }
+
+    var copyButton = document.createElement('button');
+    copyButton.type = 'button';
+    copyButton.className = 'copy-one';
+    copyButton.dataset.copyId = asset.id;
+    copyButton.title = 'Copy this credit';
+    copyButton.setAttribute('aria-label', 'Copy credit for ' + (clean(asset.title) || 'Untitled'));
+    copyButton.innerHTML = ICON_COPY;
+
+    item.appendChild(main);
+    item.appendChild(copyButton);
+    return item;
+  }
+
+  function refreshPreview() {
+    var count = state.assets.length;
+    assetCountEl.textContent = String(count);
+    previewCountEl.textContent = count + (count === 1 ? ' credit' : ' credits');
+    clearAllBtn.disabled = count === 0;
+    copyAllBtn.disabled = count === 0;
+    downloadTxtBtn.disabled = count === 0;
+    downloadJsonBtn.disabled = count === 0;
+
+    if (count === 0) {
+      previewListEl.replaceChildren();
+      previewListEl.hidden = true;
+      previewEmptyEl.hidden = false;
+      return;
+    }
+
+    previewEmptyEl.hidden = true;
+    previewListEl.hidden = false;
+    var scrollTop = previewListEl.scrollTop;
+    var fragment = document.createDocumentFragment();
+    state.assets.forEach(function (asset) { fragment.appendChild(createPreviewItem(asset)); });
+    previewListEl.replaceChildren(fragment);
+    previewListEl.scrollTop = scrollTop;
+  }
+
+  function buildText() {
+    return state.assets.map(function (asset) { return buildLine(asset, state.style); }).join('\n');
+  }
+
+  function buildJson() {
+    return {
+      generator: 'CreditLedger TASL Generator',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      style: state.style,
+      count: state.assets.length,
+      credits: state.assets.map(function (asset) {
+        var license = getLicenseInfo(asset);
+        var source = getSource(asset);
+        return {
+          title: clean(asset.title),
+          type: asset.type,
+          author: clean(asset.author),
+          source: { name: source.name, url: source.url },
+          license: {
+            id: license.id || 'unspecified',
+            label: license.label,
+            url: license.url
+          },
+          changes: clean(asset.changes),
+          attribution: buildLine(asset, state.style),
+          missing: missingKeys(asset)
+        };
+      })
+    };
+  }
+
+  /* ----------------------------------------------------------------------
+     Actions
+     ---------------------------------------------------------------------- */
+  function findAsset(id) {
+    for (var i = 0; i < state.assets.length; i += 1) {
+      if (state.assets[i].id === id) return state.assets[i];
+    }
+    return null;
+  }
+
+  function addAsset() {
+    var asset = makeAsset();
+    state.assets.push(asset);
+    renderEditor({ focusId: asset.id });
+    refreshPreview();
+    saveState();
+  }
+
+  function removeAsset(id) {
+    var index = -1;
+    for (var i = 0; i < state.assets.length; i += 1) {
+      if (state.assets[i].id === id) { index = i; break; }
+    }
+    if (index === -1) return;
+    var removed = state.assets.splice(index, 1)[0];
+    renderEditor();
+    refreshPreview();
+    saveState();
+
+    var nextAsset = state.assets[index] || state.assets[index - 1];
+    if (nextAsset) {
+      var nextCard = $('.asset-card[data-id="' + nextAsset.id + '"]', assetListEl);
+      var nextRemove = nextCard && $('.remove-asset', nextCard);
+      if (nextRemove) nextRemove.focus({ preventScroll: true });
+      else addAssetTopBtn.focus({ preventScroll: true });
+    } else {
+      addAssetTopBtn.focus({ preventScroll: true });
+    }
+
+    showToast('Asset removed', {
+      actionLabel: 'Undo',
+      duration: 7000,
+      onAction: function () {
+        var insertAt = Math.min(index, state.assets.length);
+        state.assets.splice(insertAt, 0, removed);
+        renderEditor();
+        refreshPreview();
+        saveState();
+        var restoredCard = $('.asset-card[data-id="' + removed.id + '"]', assetListEl);
+        var restoredTitle = restoredCard && $('[data-field="title"]', restoredCard);
+        if (restoredTitle) restoredTitle.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  function clearAll() {
+    if (!state.assets.length) return;
+    var previous = state.assets;
+    state.assets = [];
+    renderEditor();
+    refreshPreview();
+    saveState();
+    addAssetTopBtn.focus({ preventScroll: true });
+    showToast('All assets cleared', {
+      actionLabel: 'Undo',
+      duration: 7000,
+      onAction: function () {
+        state.assets = previous;
+        renderEditor();
+        refreshPreview();
+        saveState();
+        var firstCard = $('.asset-card', assetListEl);
+        var firstTitle = firstCard && $('[data-field="title"]', firstCard);
+        if (firstTitle) firstTitle.focus({ preventScroll: true });
+        else addAssetTopBtn.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  function loadSamples() {
+    var previous = state.assets;
+    state.assets = sampleAssets();
+    renderEditor();
+    refreshPreview();
+    saveState();
+    showToast('Sample assets loaded', {
+      actionLabel: 'Undo',
+      duration: 7000,
+      onAction: function () {
+        state.assets = previous;
+        renderEditor();
+        refreshPreview();
+        saveState();
+        var firstCard = $('.asset-card', assetListEl);
+        var firstTitle = firstCard && $('[data-field="title"]', firstCard);
+        if (firstTitle) firstTitle.focus({ preventScroll: true });
+        else addAssetTopBtn.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  function handleFieldUpdate(event) {
+    var target = event.target;
+    if (!target || !target.dataset || !target.dataset.field) return;
+    var card = target.closest('.asset-card');
+    if (!card) return;
+    var asset = findAsset(card.dataset.id);
+    if (!asset) return;
+    var field = target.dataset.field;
+    if (asset[field] === target.value) return;
+    asset[field] = target.value;
+
+    if (field === 'license') syncLicenseUI(card, asset);
+    if (field === 'type') {
+      var kind = $('.asset-kind', card);
+      if (kind) kind.textContent = (TYPES[asset.type] || TYPES.photo).label;
+    }
+    refreshPreview();
+    saveState();
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (error) {
+        /* fall through to the legacy copy path */
+      }
+    }
+    try {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '0';
+      area.style.left = '-9999px';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
+      area.setSelectionRange(0, area.value.length);
+      var ok = document.execCommand('copy');
+      area.remove();
+      return ok;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  async function copyWithFeedback(text, successMessage) {
+    var ok = await copyText(text);
+    if (ok) {
+      showToast(successMessage);
+    } else {
+      showToast('Couldn’t copy automatically. Select the text and press Ctrl+C.', { type: 'error', duration: 4200 });
+    }
+    return ok;
+  }
+
+  function downloadFile(filename, content, mime) {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = filename;
+    anchor.style.display = 'none';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    showToast('Downloaded ' + filename);
+  }
+
+  /* ----------------------------------------------------------------------
+     Event wiring
+     ---------------------------------------------------------------------- */
+  assetListEl.addEventListener('input', handleFieldUpdate);
+  assetListEl.addEventListener('change', handleFieldUpdate);
+
+  assetListEl.addEventListener('click', function (event) {
+    var button = event.target.closest ? event.target.closest('.remove-asset') : null;
+    if (!button) return;
+    var card = button.closest('.asset-card');
+    if (card) removeAsset(card.dataset.id);
+  });
+
+  previewListEl.addEventListener('click', function (event) {
+    var button = event.target.closest ? event.target.closest('.copy-one') : null;
+    if (!button) return;
+    var asset = findAsset(button.dataset.copyId);
+    if (!asset) return;
+    copyWithFeedback(buildLine(asset, state.style), 'Credit copied to clipboard');
+  });
+
+  addAssetTopBtn.addEventListener('click', addAsset);
+  addAssetBottomBtn.addEventListener('click', addAsset);
+  clearAllBtn.addEventListener('click', clearAll);
+  loadSamplesBtn.addEventListener('click', loadSamples);
+
+  copyAllBtn.addEventListener('click', function () {
+    if (!state.assets.length) return;
+    var count = state.assets.length;
+    var message = count === 1 ? 'Credit copied to clipboard' : 'Copied ' + count + ' credits to clipboard';
+    copyWithFeedback(buildText(), message);
+  });
+
+  downloadTxtBtn.addEventListener('click', function () {
+    if (!state.assets.length) return;
+    downloadFile(TEXT_FILE, buildText() + '\n', 'text/plain;charset=utf-8');
+  });
+
+  downloadJsonBtn.addEventListener('click', function () {
+    if (!state.assets.length) return;
+    downloadFile(JSON_FILE, JSON.stringify(buildJson(), null, 2) + '\n', 'application/json;charset=utf-8');
+  });
+
+  styleSelectEl.addEventListener('change', function () {
+    var value = STYLE_VALUES.indexOf(styleSelectEl.value) !== -1 ? styleSelectEl.value : 'credit';
+    if (state.style === value) return;
+    state.style = value;
+    refreshPreview();
+    saveState();
+  });
+
+  /* ----------------------------------------------------------------------
+     Boot
+     ---------------------------------------------------------------------- */
+  var saved = readSaved();
+  state = saved || { assets: sampleAssets(), style: 'credit' };
+  styleSelectEl.value = state.style;
+  var yearEl = $('#yearNow');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  renderEditor();
+  refreshPreview();
+  saveState();
+})();
+</script>
+</body>
+</html>
