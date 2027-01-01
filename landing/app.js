@@ -1,6 +1,6 @@
 /* CreditLedger landing page — pre-launch waitlist.
  *
- * Waitlist submissions are sent to FormSubmit (https://formsubmit.co), a free
+ * Waitlist submissions are sent to Web3Forms (https://web3forms.com), a free
  * form-to-email service, which delivers them to our inbox. No backend needed.
  * Entries are also cached in localStorage to avoid duplicate submissions from
  * the same browser.
@@ -9,7 +9,8 @@
   'use strict';
 
   var STORAGE_KEY = 'creditledger.waitlist.v1';
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/1299450135@qq.com';
+  var FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+  var ACCESS_KEY = '477001fc-9422-4a45-abb0-678a46e27bec';
   var form = document.getElementById('waitlist-form');
   var statusEl = document.getElementById('waitlist-status');
 
@@ -87,15 +88,16 @@
     }
 
     var payload = {
+      access_key: ACCESS_KEY,
+      subject: 'CreditLedger waitlist: ' + email,
+      from_name: 'CreditLedger Waitlist',
       email: email,
       role: String(data.get('role') || ''),
       country: String(data.get('country') || ''),
       client_work: String(data.get('client_work') || ''),
       pay: String(data.get('pay') || ''),
       call: data.get('call') === 'on' ? 'yes' : 'no',
-      _subject: 'CreditLedger waitlist: ' + email,
-      _template: 'table',
-      _captcha: 'false'
+      botcheck: ''
     };
 
     setStatus('Sending\u2026', '');
@@ -111,7 +113,10 @@
         }
         return res.json().catch(function () { return {}; });
       })
-      .then(function () {
+      .then(function (json) {
+        if (json && json.success === false) {
+          throw new Error(json.message || 'Web3Forms rejected the submission');
+        }
         entries.push({
           email: email,
           savedAt: new Date().toISOString(),
