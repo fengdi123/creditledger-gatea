@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CreditLedger — Know where every asset came from</title>
+  <meta name="description" content="CreditLedger is a local-first browser extension that logs where your images, clips, music and fonts came from — and turns each project into ready-to-paste credits and a client license list. Pre-launch waitlist open.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c0f14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4b24a'/%3E%3Cpath d='M19 33l9 9 17-20' fill='none' stroke='%231a1205' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="CreditLedger — back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12.2l2.6 2.6 5.4-5.8"/></svg>
+        </span>
+        CreditLedger
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#free-tool">Free tool</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-small" href="#waitlist">Join the waitlist</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Pre-launch · For video editors &amp; small studios</p>
+          <h1>Know where every asset came from — <em>before the client asks.</em></h1>
+          <p class="lede">CreditLedger is a local-first browser extension for video editors. It keeps a per-project ledger of the images, clips, music and fonts you use, then turns it into ready-to-paste credits and a license list you can hand to a client.</p>
+
+          <ul class="pain-list" aria-label="The problem CreditLedger solves">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg>
+              <span>The source you need is buried in browser history, download folders or an old email — and the clock is ticking.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg>
+              <span>Your client asks, “Is this font licensed? Where did that music come from?”</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg>
+              <span>A missing or wrong credit only shows up after delivery. Fixing it means re-rendering, re-uploading and apologizing.</span>
+            </li>
+          </ul>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#waitlist">
+              Join the waitlist
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="../tasl-tool/index.html" target="_blank" rel="noopener">
+              Try the free TASL tool
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <p class="hero-fineprint">The extension is in development — the free tool works today. No signup, no payment.</p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="mock-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+            Local-first · No account
+          </div>
+          <div class="mock" role="img" aria-label="Illustrative preview of the planned CreditLedger panel. A sample project lists three assets: a photo with license noted, a music track that needs a credit, and a font with license noted, followed by a draft credit line.">
+            <div class="mock-bar" aria-hidden="true">
+              <span class="mock-dots"><i></i><i></i><i></i></span>
+              <span class="mock-title">CreditLedger</span>
+              <span class="mock-flag">Preview</span>
+            </div>
+            <div class="mock-body">
+              <div class="mock-project">
+                <div>
+                  <div class="mock-label">Project</div>
+                  <div class="mock-name">Summer campaign — Acme</div>
+                </div>
+                <div class="mock-total"><strong>3</strong><span>assets</span></div>
+              </div>
+
+              <ul class="asset-list" aria-hidden="true">
+                <li class="asset">
+                  <span class="asset-thumb thumb-photo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.6" fill="currentColor" stroke="none"/><path d="M4.5 17l5-4.5 3.5 3 2.5-2 4 3.5"/></svg>
+                  </span>
+                  <span class="asset-info">
+                    <span class="asset-title">Hero shot — street at dusk</span>
+                    <span class="asset-meta">Unsplash · Unsplash License</span>
+                  </span>
+                  <span class="chip chip-ok">Noted</span>
+                </li>
+                <li class="asset">
+                  <span class="asset-thumb thumb-music">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor" stroke="none"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor" stroke="none"/></svg>
+                  </span>
+                  <span class="asset-info">
+                    <span class="asset-title">Music bed — “Night Drive”</span>
+                    <span class="asset-meta">Freesound · CC BY 4.0</span>
+                  </span>
+                  <span class="chip chip-warn">Credit needed</span>
+                </li>
+                <li class="asset">
+                  <span class="asset-thumb thumb-font">Aa</span>
+                  <span class="asset-info">
+                    <span class="asset-title">Display font — headings</span>
+                    <span class="asset-meta">Google Fonts · SIL OFL</span>
+                  </span>
+                  <span class="chip chip-ok">Noted</span>
+                </li>
+              </ul>
+
+              <div class="mock-export" aria-hidden="true">
+                <div class="mock-export-head"><span>Credit draft</span><span class="mock-copy">Copy</span></div>
+                <p>“Night Drive” by Sample Artist — CC BY 4.0, via Freesound</p>
+              </div>
+            </div>
+          </div>
+          <p class="mock-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg>
+            Sample data · illustrative preview, not a shipped screenshot
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">How it works</p>
+          <h2>A ledger for everything you didn’t create.</h2>
+          <p class="section-sub">Record a source and its license while the project is fresh. When the cut is locked, CreditLedger turns that record into end credits and a client-facing list — instead of rebuilding the paper trail from memory.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">01</span>
+            <h3>Save it while you browse</h3>
+            <p>Right-click an image and send it to a project (planned), or add a clip, track or font by hand. The title and source URL come along, plus any author info the page shows. Every field is editable.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">02</span>
+            <h3>Note the license while it’s fresh</h3>
+            <p>Pick from common licenses — CC0, CC BY, CC BY-SA, CC BY-ND, CC BY-NC, Unsplash, Pexels, Pixabay, custom or unknown — and read a one-line reminder of what each usually requires. Then note where the asset appears: “0:12 title card”, “thumbnail”.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">03</span>
+            <h3>Export when you deliver</h3>
+            <p>Copy credits for your description or end roll. Generate a client delivery list as Markdown, CSV, HTML, or print it to PDF — with anything still unchecked clearly flagged, never quietly assumed to be fine.</p>
+          </li>
+        </ol>
+
+        <p class="section-note">Planned first-release flow. Automatic capture is best-effort and never a substitute for your own check — every field can be corrected by hand.</p>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Features</p>
+          <h2>Built for delivery day, not just collecting links.</h2>
+          <p class="section-sub">The first version is shaped around one job: a reliable record of the third-party assets in your video, and a document you can actually hand over.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5z"/></svg>
+            </span>
+            <h3>One ledger per project</h3>
+            <p>Group assets by video or client. Images, b-roll, music, sound effects and fonts sit together, each with a note on where it appears — “title card”, “thumbnail”, “0:42 lower third”.</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l6.5 15 2.4-6.1L20 10.5 5 4z"/><path d="M14 14l4.5 4.5"/></svg>
+            </span>
+            <h3>Right-click capture</h3>
+            <p>Save an asset from the page you found it on. CreditLedger pulls the page title, source URL and author hints it can find, then asks you to fill the gaps.</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h12.5v18H7a2.5 2.5 0 0 1-2.5-2.5v-13z"/><path d="M8.5 7.5h7M8.5 11.5h5"/></svg>
+            </span>
+            <h3>Licenses explained briefly</h3>
+            <p>Plain-language reminders for each option: CC BY needs credit; BY-SA requires derivatives under the same license; BY-ND forbids adaptations; BY-NC is non-commercial. Each links out to the original terms.</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>
+            </span>
+            <h3>Credits you can paste</h3>
+            <p>Generate clean attribution lines — TASL for Creative Commons, “Photo by … on Unsplash” for stock — and copy one asset or the whole project.</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg>
+            </span>
+            <h3>A client-ready list</h3>
+            <p>Export Markdown, CSV, HTML or print-to-PDF. Items that still need a license check stay flagged, so nobody mistakes “not recorded” for “cleared”.</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+            </span>
+            <h3>Local-first, no account</h3>
+            <p>Projects live in your browser. Only URLs and text notes are stored — never the media files themselves. No cloud sync, no tracking, no subscription.</p>
+          </article>
+        </div>
+
+        <p class="section-note">Planned for the first release. CreditLedger records what you enter; it does not verify licenses, grant rights or decide whether a use is allowed.</p>
+      </div>
+    </section>
+
+    <!-- ================= FREE TOOL ================= -->
+    <section class="section" id="free-tool">
+      <div class="container">
+        <div class="tool-panel">
+          <div class="tool-copy">
+            <p class="kicker">Free tool · Available now</p>
+            <h2>Need a credit line right now?</h2>
+            <p>Use the free TASL attribution generator. Enter the Title, Author, Source and License, and get a copy-ready credit in plain text, Markdown or HTML — plus a short credit list you can drop into your video description.</p>
+            <p class="tool-fine">No signup. No upload. Runs in your browser.</p>
+            <div class="tool-actions">
+              <a class="btn btn-primary" href="../tasl-tool/index.html" target="_blank" rel="noopener">
+                Open the free TASL generator
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+            <p class="tool-small">The tool writes the credit from what you enter. It doesn’t check whether a license covers your intended use — always read the original license page.</p>
+          </div>
+
+          <div class="tasl-card" aria-hidden="true">
+            <div class="tasl-row"><span class="tasl-letter">T</span><span><strong>Title</strong><small>The name of the work</small></span></div>
+            <div class="tasl-row"><span class="tasl-letter">A</span><span><strong>Author</strong><small>Who made it</small></span></div>
+            <div class="tasl-row"><span class="tasl-letter">S</span><span><strong>Source</strong><small>Where you found it — with a link</small></span></div>
+            <div class="tasl-row"><span class="tasl-letter">L</span><span><strong>License</strong><small>The exact terms — with a link</small></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section class="section section-alt" id="pricing">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <p class="kicker">Planned pricing</p>
+          <h2>Free to start. One fair price if you need more.</h2>
+          <p class="section-sub">Nothing is on sale yet. This is the structure we’re testing — the form below asks whether $19 one-time would feel worth it to you.</p>
+        </div>
+
+        <div class="price-grid">
+          <article class="price-card">
+            <p class="price-name">Free</p>
+            <p class="price-amount"><span>$</span>0</p>
+            <p class="price-note">For trying it out on a single video.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>1 project</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Up to 10 logged assets</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Copy one credit line at a time</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Local storage, no account</li>
+            </ul>
+          </article>
+
+          <article class="price-card price-card-pro">
+            <span class="price-badge">Planned Pro</span>
+            <p class="price-name">Pro</p>
+            <p class="price-amount"><span>$</span>19<small>one-time</small></p>
+            <p class="price-note">For editors and small studios delivering to clients.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited projects and assets</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Copy credits for the whole project</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Export Markdown, CSV, HTML &amp; print-to-PDF</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>JSON backup of your ledger</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No subscription — one payment</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="section-note">Prices and features are provisional and may change after beta feedback. No payment is collected on this page.</p>
+      </div>
+    </section>
+
+    <!-- ================= WAITLIST ================= -->
+    <section class="section" id="waitlist">
+      <div class="container waitlist-grid">
+        <div class="waitlist-copy">
+          <p class="kicker">Waitlist</p>
+          <h2>Be first in line when the beta opens.</h2>
+          <p class="section-sub">Leave your email and a few optional answers. They’ll help decide what to build first — and whether a small beta is worth opening at all.</p>
+          <ul class="trust-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              <span>We’ll only email you about CreditLedger’s beta — no newsletter, no spam.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              <span>The price question is optional. An honest “no” is as useful as a “yes”.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              <span>Open to a 10-minute feedback call? Optional — we’ll only reach out if you tick the box.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <div class="demo-note" id="demo-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg>
+            <div><strong>Pre-launch demo form.</strong> Right now this page saves your entry in <em>your own browser</em> (local storage) and sends nothing to us. No email will be sent to you. A real waitlist form will replace this before the extension launches.</div>
+          </div>
+
+          <!-- PRE-LAUNCH FORM
+               This form is intentionally local-only. app.js saves entries to localStorage
+               (key: creditledger.waitlist.v1) and shows an honest "not sent" notice.
+               Before collecting real waitlist emails, replace it with a Tally / Formspree / Mailchimp form
+               (or set action to your endpoint), then update the demo note above and FAQ answers.
+               See README.md -> "Connecting a real waitlist". Do not count local demo entries as real signups.
+          -->
+          <form id="waitlist-form" action="#" method="post" novalidate>
+            <div class="field">
+              <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="field">
+              <label for="role">What best describes you? <span class="opt">(optional)</span></label>
+              <select id="role" name="role">
+                <option value="">Select one…</option>
+                <option value="freelance-editor">Freelance video editor</option>
+                <option value="small-studio">Small studio (2–10 people)</option>
+                <option value="creator">YouTuber or content creator</option>
+                <option value="film-student">Film student</option>
+                <option value="other">Something else</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="country">Where are you based? <span class="opt">(optional)</span></label>
+                <select id="country" name="country">
+                  <option value="">Select one…</option>
+                  <option value="us">United States</option>
+                  <option value="uk">United Kingdom</option>
+                  <option value="ca">Canada</option>
+                  <option value="au">Australia</option>
+                  <option value="other">Somewhere else</option>
+                  <option value="prefer-not">Prefer not to say</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="client_work">Deliver video to clients? <span class="opt">(optional)</span></label>
+                <select id="client_work" name="client_work">
+                  <option value="">Select one…</option>
+                  <option value="yes-regularly">Yes, regularly</option>
+                  <option value="sometimes">Sometimes</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="field pay-field">
+              <legend>Would a $19 one-time Pro version be worth it to you? <span class="opt">(optional)</span></legend>
+              <div class="pay-options">
+                <label class="pay-option"><input type="radio" name="pay" value="yes"><span>Yes, I’d pay $19</span></label>
+                <label class="pay-option"><input type="radio" name="pay" value="probably"><span>Probably, if it saves real time</span></label>
+                <label class="pay-option"><input type="radio" name="pay" value="unsure"><span>Not sure yet</span></label>
+                <label class="pay-option"><input type="radio" name="pay" value="no"><span>No</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field checkbox-field">
+              <label class="checkbox">
+                <input type="checkbox" name="call" id="call">
+                <span>I’m open to a 10-minute feedback call (optional)</span>
+              </label>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">
+              Join the waitlist
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <noscript><p class="form-status is-error">This demo form needs JavaScript to save locally. Nothing was sent.</p></noscript>
+            <p id="waitlist-status" class="form-status" role="status" aria-live="polite"></p>
+            <p class="form-small">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+              <span>Demo mode: your entry is stored on this device only. No data leaves this page. We’ll never ask for a password or payment details here.</span>
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <p class="kicker">FAQ</p>
+          <h2>Questions you’re probably asking.</h2>
+          <p class="section-sub">Straight answers about what exists today, what is planned, and what CreditLedger will never claim to do.</p>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>Can I use CreditLedger today?</summary>
+            <p>Not yet — the extension is in development. The free TASL generator on this page is available now, and the waitlist is where the beta will be announced.</p>
+          </details>
+          <details>
+            <summary>Does CreditLedger check whether an asset is allowed for commercial use?</summary>
+            <p>No. It records the source and license details you enter, and shows short reminders for common licenses. It doesn’t verify copyright ownership, interpret terms for your situation, or provide legal advice — and it can’t promise an asset is safe to use. Confirm with the original license page or the rights holder.</p>
+          </details>
+          <details>
+            <summary>Where is my data stored?</summary>
+            <p>The planned extension keeps projects in your browser on your own computer. No account, no cloud sync, and your project data is never uploaded. This landing page’s demo form saves entries in your browser only — see the note above the form.</p>
+          </details>
+          <details>
+            <summary>Does it download images, video, music or fonts?</summary>
+            <p>No. CreditLedger stores URLs and text notes, not media files. It doesn’t bypass paywalls, watermarks or download restrictions.</p>
+          </details>
+          <details>
+            <summary>Which browsers will it support?</summary>
+            <p>The first version is planned for Chrome and Microsoft Edge on desktop. The free TASL generator works in any current browser today.</p>
+          </details>
+          <details>
+            <summary>How is this different from a free image-credit extension or a spreadsheet?</summary>
+            <p>Free image-credit extensions (for example, the open-source CreditLine) and free Notion or Excel templates already cover parts of this job. If one of them fits how you work, use it. CreditLedger is planned around a narrower task: one video project that mixes images, clips, music and fonts, notes where each asset appears, and exports end credits plus a client-ready list. Whether that is worth $19 to you is exactly what we’re trying to find out — an honest “a spreadsheet is enough” is useful feedback.</p>
+          </details>
+          <details>
+            <summary>How much will Pro cost?</summary>
+            <p>Planned: $19 one time, with a free plan limited to one project and up to ten assets. No subscription. Nothing is being sold right now — the price is on the page so you can tell us whether it’s fair.</p>
+          </details>
+          <details>
+            <summary>What happens to the email I enter now?</summary>
+            <p>In this pre-launch demo, it stays in your browser’s local storage and is not sent to us. Before a real waitlist opens, the form will be connected to a mailing provider; this page will name that provider and link its privacy policy. Every email we send will include an unsubscribe link.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRIVACY ================= -->
+    <section class="section" id="privacy">
+      <div class="container privacy-grid">
+        <div class="section-head">
+          <p class="kicker">Privacy &amp; disclosure</p>
+          <h2>Your projects are nobody’s business but yours.</h2>
+          <p class="section-sub">The short version: no account, no analytics on this page, no media uploads, and no interest in your client work. Here’s exactly what happens today and what is planned.</p>
+        </div>
+
+        <div class="privacy-cards">
+          <article class="privacy-card">
+            <h3>This page, today</h3>
+            <p>No analytics, no ads, no third-party scripts or fonts. The demo waitlist form stores your entry only in this browser’s local storage; it is not transmitted. Clearing your browser’s site data removes it.</p>
+          </article>
+          <article class="privacy-card">
+            <h3>The extension, as planned</h3>
+            <p>Projects and notes live in your browser. Only URLs and text are stored, never media files. If Pro launches, the one planned network call is license validation with Creem, which receives your license key and a device identifier — never your project data.</p>
+          </article>
+          <article class="privacy-card">
+            <h3>What it won’t do</h3>
+            <p>No downloading media, no bypassing paywalls or watermarks, no background reading of pages, no selling data, no ads. Unknown licenses stay marked for you to check.</p>
+          </article>
+          <article class="privacy-card privacy-card-warn">
+            <h3>Record-keeping, not legal advice</h3>
+            <p>CreditLedger doesn’t verify copyright ownership, grant licenses or guarantee that an asset is okay for commercial use. License reminders are simplified alongside links to the original terms. Always read the source license page before you publish.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-row">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12.2l2.6 2.6 5.4-5.8"/></svg>
+          </span>
+          CreditLedger
+        </div>
+        <p>Credits and licenses, ready when you deliver. A pre-launch tool for video editors who’d rather edit than chase paper trails.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#free-tool">Free tool</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#waitlist">Waitlist</a>
+      </nav>
+    </div>
+    <div class="container footer-legal">
+      <p>© 2027 CreditLedger · Pre-launch concept page. Nothing is sold here.</p>
+      <p>CreditLedger records the information you enter and does not provide legal advice. Always confirm license terms at the original source.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
